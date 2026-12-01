@@ -55,7 +55,7 @@ const toolkit = {
 function Intro({ done }: { done: () => void }) {
   const reduce = useReducedMotion();
   const [skip, setSkip] = useState(false);
-  useEffect(() => { const timer = window.setTimeout(done, reduce ? 120 : 1800); return () => window.clearTimeout(timer); }, [done, reduce]);
+  useEffect(() => { const timer = window.setTimeout(done, reduce ? 120 : 2300); return () => window.clearTimeout(timer); }, [done, reduce]);
   return <AnimatePresence>{!skip && <motion.div className="intro" initial={{ y: 0 }} exit={{ y: "-100%" }} transition={{ duration: .8, ease: [.76, 0, .24, 1] }}>
     <div className="intro-top"><span>INDEPENDENT THINKER<br/>IN PROGRESS</span><button onClick={() => { setSkip(true); done(); }}>SKIP INTRO <ArrowUpRight size={13}/></button></div>
     <div className="intro-name"><motion.span initial={{ y: "110%" }} animate={{ y: 0 }} transition={{ duration: .7, delay: .15 }}>RUSHITHA</motion.span><motion.span initial={{ y: "110%" }} animate={{ y: 0 }} transition={{ duration: .7, delay: .3 }}>KONCHADA<span className="coral">.</span></motion.span></div>

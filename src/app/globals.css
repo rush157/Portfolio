@@ -103,6 +103,10 @@ body{font-size:16px;background:var(--paper);color:var(--ink)}
 }
 @media(prefers-reduced-motion:reduce){.about-visual{transform:none!important;opacity:.3!important;transition:none!important}}
 
+/* Keep the dark editorial sections readable after the palette shift. */
+.experience,.creative{color:var(--ink)}
+.footer .wordmark{color:var(--ink)}
+
 /* Verified profile content: education, internships, hackathon and contact. */
 .education{background:#17221c;padding-top:78px;padding-bottom:86px}
 .education-card{position:relative;display:grid;grid-template-columns:.55fr 1.3fr .3fr;gap:30px;align-items:center;margin:50px 4% 0;padding:35px 0;border-top:1px solid #465349;border-bottom:1px solid #465349}
