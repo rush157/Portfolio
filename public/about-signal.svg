@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 520" fill="none">
+  <defs>
+    <radialGradient id="glow" cx="0" cy="0" r="1" gradientTransform="matrix(260 260 -260 260 260 260)" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#C8F169" stop-opacity=".3"/>
+      <stop offset=".53" stop-color="#4C9E78" stop-opacity=".2"/>
+      <stop offset="1" stop-color="#18251E" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="grid" width="26" height="26" patternUnits="userSpaceOnUse" patternTransform="rotate(32)">
+      <path d="M26 0H0V26" stroke="#D4EF9B" stroke-opacity=".22" stroke-width=".7"/>
+      <circle cx="0" cy="0" r="1.2" fill="#D4EF9B" fill-opacity=".5"/>
+    </pattern>
+  </defs>
+  <rect width="520" height="520" fill="url(#glow)"/>
+  <circle cx="260" cy="260" r="194" stroke="#C8F169" stroke-opacity=".3"/>
+  <circle cx="260" cy="260" r="148" stroke="#C8F169" stroke-opacity=".28"/>
+  <circle cx="260" cy="260" r="101" stroke="#C8F169" stroke-opacity=".24"/>
+  <circle cx="260" cy="260" r="194" stroke="#C8F169" stroke-opacity=".24" stroke-dasharray="2 9"/>
+  <path d="M260 32V488M32 260H488M99 99l322 322m0-322L99 421" stroke="#C8F169" stroke-opacity=".18"/>
+  <rect x="78" y="78" width="364" height="364" fill="url(#grid)" opacity=".34"/>
+  <path d="M260 93c18 87 80 149 167 167-87 18-149 80-167 167-18-87-80-149-167-167 87-18 149-80 167-167Z" fill="#C8F169" fill-opacity=".12" stroke="#C8F169" stroke-opacity=".32"/>
+  <circle cx="260" cy="260" r="12" fill="#D7EFAD" fill-opacity=".74"/>
+</svg>

@@ -80,6 +80,26 @@ export default function Home() {
   }, []);
 
   useEffect(() => {
+    if (reduce) return;
+    const about = document.querySelector<HTMLElement>(".about");
+    if (!about) return;
+    let frame = 0;
+    const update = () => {
+      cancelAnimationFrame(frame);
+      frame = requestAnimationFrame(() => {
+        const rect = about.getBoundingClientRect();
+        const progress = Math.max(0, Math.min(1, (window.innerHeight - rect.top) / (window.innerHeight + rect.height)));
+        about.style.setProperty("--about-rotation", `${(progress - .5) * 22}deg`);
+        about.style.setProperty("--about-visual-opacity", `${.12 + Math.sin(progress * Math.PI) * .48}`);
+      });
+    };
+    update();
+    window.addEventListener("scroll", update, { passive: true });
+    window.addEventListener("resize", update);
+    return () => { cancelAnimationFrame(frame); window.removeEventListener("scroll", update); window.removeEventListener("resize", update); };
+  }, [reduce]);
+
+  useEffect(() => {
     const onKey = (e: KeyboardEvent) => { if (e.key === "Escape") setSelected(null); };
     window.addEventListener("keydown", onKey);
     document.body.style.overflow = selected !== null || intro ? "hidden" : "";
@@ -104,7 +124,7 @@ export default function Home() {
 
       <section className="about section-pad" id="about">
         <SectionTag n="01">A LITTLE ABOUT ME</SectionTag>
-        <div className="about-main"><div className="about-head reveal"><h2>Part logic.<br/>Part <em>what if?</em></h2><span className="about-sticker">CURRENTLY<br/>COLLECTING<br/>NEW QUESTIONS <Asterisk size={16}/></span></div>
+        <div className="about-main"><div className="about-head reveal"><div className="about-visual" aria-hidden="true"><span/><i/><b/></div><h2>Part logic.<br/>Part <em>what if?</em></h2><span className="about-sticker">CURRENTLY COLLECTING NEW QUESTIONS <Asterisk size={16}/></span></div>
           <div className="about-copy reveal"><p className="lead">I’m a CS undergraduate specialising in AI & Machine Learning — drawn to technology that makes everyday life a little more interesting, useful, or human.</p><p>I enjoy building applications, exploring new tools, writing, organising events and bringing people together around an idea. I learn by making: starting with a question, following the rabbit hole, and seeing what takes shape.</p><div className="about-facts"><div><span>01 / STUDYING</span><strong>Computer Science<br/>AI & Machine Learning</strong></div><div><span>02 / INTO</span><strong>AI · Product · Creative code<br/>Good conversations</strong></div></div></div></div>
         <div className="about-note reveal"><span>AN OPEN TAB IN MY BRAIN</span><div>“Could this be more intuitive?” <span>↗</span></div><small>Usually followed by 14 new tabs.</small></div>
       </section>
