@@ -113,6 +113,9 @@ html.has-custom-cursor,html.has-custom-cursor *{cursor:none!important}
 html.has-custom-cursor input,html.has-custom-cursor textarea,html.has-custom-cursor [contenteditable="true"]{cursor:text!important}
 @media(hover:none),(pointer:coarse),(prefers-reduced-motion:reduce){.custom-cursor{display:none}html.has-custom-cursor,html.has-custom-cursor *{cursor:auto!important}}
 @media(prefers-reduced-motion:reduce){.about-visual{transform:none!important;opacity:.3!important;transition:none!important}}
+.intro-name{animation:intro-name-float 4.8s ease-in-out 1s infinite}
+@keyframes intro-name-float{0%,100%{transform:translate3d(0,0,0)}50%{transform:translate3d(0,-3px,0)}}
+@media(prefers-reduced-motion:reduce){.intro-name{animation:none}}
 
 /* Keep the dark editorial sections readable after the palette shift. */
 .experience,.creative{color:var(--ink)}
