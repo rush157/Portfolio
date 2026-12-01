@@ -9,13 +9,9 @@ npm install
 npm run dev
 ```
 
-## Personalize before publishing
+## Portfolio content
 
-- Add your resume PDF at `public/resume.pdf`; the view and download buttons already point there.
-- Replace `your.email@example.com` in `src/app/page.tsx` with your email address.
-- Replace the LinkedIn and GitHub placeholder links in `src/app/page.tsx` with your profile URLs.
-- Add project screenshots and live/GitHub links in the project data near the top of `src/app/page.tsx`.
-- Update the experience and academic timeline once dates and details are ready. No dates, internships, or awards have been invented.
+The page uses Rushitha's supplied resume, confirmed project repositories, education and internship details, certification list, contact links, organization logos, and hackathon photo. The experience dates only show the period provided in the resume. The Kshitiksha Foundation internship is listed without a date because none was supplied.
 
 ## Deploy
 
