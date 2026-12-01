@@ -4,6 +4,7 @@ import { useCallback, useEffect, useState } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import Image from "next/image";
 import { ArrowDown, ArrowDownRight, ArrowLeft, ArrowUpRight, Asterisk, Github, Linkedin, Menu, Plus, X } from "lucide-react";
+import CustomCursor from "./CustomCursor";
 
 type PortfolioProject = { number: string; name: string; subtitle: string; category: string; year: string; tone: string; repo: string; description: string; details: string[]; stack: string[]; mark: string; symbol: string };
 
@@ -120,6 +121,7 @@ export default function Home() {
   }, [selected, intro]);
 
   return <>
+    <CustomCursor />
     {intro && <Intro done={finishIntro}/>}
     <Nav active={active}/>
     <main id="top">
