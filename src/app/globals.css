@@ -112,6 +112,22 @@ body{font-size:16px;background:var(--paper);color:var(--ink)}
 .modal-content{background:#1b2821;color:#f2f0e8}
 .modal-content .project-number{color:#c1cbbf}
 .modal-content h3{color:#c8f169}
+@media(max-width:650px){
+  .project-art{display:block;position:relative;aspect-ratio:1.08;padding:14px;isolation:isolate}
+  .art-meta{position:absolute;top:14px;left:14px;right:14px;display:flex;align-items:flex-start;gap:10px;font-size:8px;line-height:1.45}
+  .art-meta span:first-child{max-width:74%;text-wrap:balance}
+  .art-meta span:last-child{flex:none}
+  .art-composition{inset:48px 0 48px;display:grid;place-items:center;overflow:hidden;pointer-events:none}
+  .art-mark{max-width:100%;padding:0 14px;font-size:clamp(42px,14vw,64px);line-height:.9;overflow-wrap:anywhere}
+  .project-oun .art-mark{font-size:clamp(30px,9.5vw,44px);line-height:.94;letter-spacing:-.075em}
+  .project-fitpilot .art-mark{font-size:clamp(40px,12vw,58px);line-height:.9}
+  .art-symbol{right:10%;top:8%;font-size:30px}
+  .art-open{right:14px;bottom:13px;font-size:8px}
+  .art-orbit.orbit-a{width:58px;height:58px;top:2%;left:8%;font-size:9px}
+  .art-orbit.orbit-b{width:48px;height:48px;right:8%;bottom:2%;font-size:9px}
+  .oun-sun{font-size:130px;right:7%;top:-7%}
+  .fit-orb{inset:15% 24%}
+}
 .intro-stage{display:grid;grid-template-columns:minmax(0,1fr) clamp(150px,20vw,260px);align-items:center;gap:clamp(28px,5vw,84px);width:100%}
 .intro-name{width:100%;font-size:clamp(64px,12vw,200px);transform-origin:center center}
 .intro-portrait{position:relative;justify-self:end;width:100%;aspect-ratio:1;border:1px solid rgba(17,26,22,.5);border-radius:50%;overflow:hidden;background:#f2f0e8;box-shadow:0 0 0 8px rgba(242,240,232,.22),0 18px 58px rgba(17,26,22,.18);will-change:transform,opacity}
