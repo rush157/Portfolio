@@ -54,13 +54,18 @@ const toolkit = {
 
 function Intro({ done }: { done: () => void }) {
   const reduce = useReducedMotion();
-  useEffect(() => { const timer = window.setTimeout(done, reduce ? 120 : 3500); return () => window.clearTimeout(timer); }, [done, reduce]);
-  return <motion.div className="intro" initial={{ opacity: 1 }} exit={{ opacity: 0 }} transition={reduce ? { duration: .15 } : { duration: 1.1, ease: [.76, 0, .24, 1] }}>
+  useEffect(() => { const timer = window.setTimeout(done, reduce ? 120 : 5800); return () => window.clearTimeout(timer); }, [done, reduce]);
+  return <motion.div className="intro" initial={{ opacity: 1 }} exit={{ opacity: 0 }} transition={reduce ? { duration: .15 } : { duration: 1.7, ease: [.76, 0, .24, 1] }}>
     <div className="intro-top"><span>INDEPENDENT THINKER<br/>IN PROGRESS</span><button onClick={done}>SKIP INTRO <ArrowUpRight size={13}/></button></div>
-    <motion.div className="intro-name" initial={{ scale: 1, opacity: 1 }} animate={{ scale: 1, opacity: 1, y: reduce ? 0 : [0, -2, 0] }} exit={reduce ? { opacity: 0 } : { scale: 3.2, opacity: 0, filter: "blur(9px)" }} transition={{ y: reduce ? { duration: .01 } : { duration: 4.8, repeat: Infinity, ease: "easeInOut" }, scale: { duration: 1.05, ease: [.16, 1, .3, 1] }, opacity: { duration: .95, ease: "easeOut" }, filter: { duration: .95 } }}>
-      <motion.span initial={reduce ? false : { y: "110%" }} animate={{ y: 0 }} transition={{ duration: reduce ? .01 : .7, delay: reduce ? 0 : .15 }}>RUSHITHA</motion.span>
-      <motion.span initial={reduce ? false : { y: "110%" }} animate={{ y: 0 }} transition={{ duration: reduce ? .01 : .7, delay: reduce ? 0 : .3 }}>KONCHADA<span className="coral">.</span></motion.span>
-    </motion.div>
+    <div className="intro-stage">
+      <motion.div className="intro-name" initial={{ scale: 1, opacity: 1 }} animate={{ scale: 1, opacity: 1, y: reduce ? 0 : [0, -3, 0] }} exit={reduce ? { opacity: 0 } : { scale: 4.2, opacity: 0, filter: "blur(12px)" }} transition={{ y: reduce ? { duration: .01 } : { duration: 7.2, repeat: Infinity, ease: "easeInOut" }, scale: { duration: 1.55, ease: [.62, .02, .34, 1] }, opacity: { duration: 1.5, ease: "easeIn" }, filter: { duration: 1.5 } }}>
+        <motion.span initial={reduce ? false : { y: "110%" }} animate={{ y: 0 }} transition={{ duration: reduce ? .01 : .95, ease: [.22, 1, .36, 1], delay: reduce ? 0 : .15 }}>RUSHITHA</motion.span>
+        <motion.span initial={reduce ? false : { y: "110%" }} animate={{ y: 0 }} transition={{ duration: reduce ? .01 : .95, ease: [.22, 1, .36, 1], delay: reduce ? 0 : .3 }}>KONCHADA<span className="coral">.</span></motion.span>
+      </motion.div>
+      <motion.div className="intro-portrait" initial={reduce ? false : { opacity: 0, scale: .96, y: 8 }} animate={{ opacity: 1, scale: 1, y: reduce ? 0 : [0, -2, 0] }} exit={reduce ? { opacity: 0 } : { opacity: 0, scale: .88, filter: "blur(5px)" }} transition={{ opacity: { duration: .8, delay: reduce ? 0 : .35 }, scale: { duration: 1.1, ease: [.22, 1, .36, 1] }, y: reduce ? { duration: .01 } : { duration: 7.2, repeat: Infinity, ease: "easeInOut" }, filter: { duration: 1.45 } }}>
+        <Image src="/intro-headshot.jpeg" alt="Rushitha Konchada" fill priority sizes="(max-width: 650px) 118px, 260px" />
+      </motion.div>
+    </div>
     <div className="intro-foot"><span>BUILDING IDEAS<br/>INTO EXPERIENCES.</span><span>PORTFOLIO · 2026</span></div>
   </motion.div>;
 }
