@@ -54,13 +54,15 @@ const toolkit = {
 
 function Intro({ done }: { done: () => void }) {
   const reduce = useReducedMotion();
-  const [skip, setSkip] = useState(false);
   useEffect(() => { const timer = window.setTimeout(done, reduce ? 120 : 3500); return () => window.clearTimeout(timer); }, [done, reduce]);
-  return <AnimatePresence>{!skip && <motion.div className="intro" initial={{ y: 0 }} exit={{ y: "-100%" }} transition={{ duration: .8, ease: [.76, 0, .24, 1] }}>
-    <div className="intro-top"><span>INDEPENDENT THINKER<br/>IN PROGRESS</span><button onClick={() => { setSkip(true); done(); }}>SKIP INTRO <ArrowUpRight size={13}/></button></div>
-    <div className="intro-name"><motion.span initial={{ y: "110%" }} animate={{ y: 0 }} transition={{ duration: .7, delay: .15 }}>RUSHITHA</motion.span><motion.span initial={{ y: "110%" }} animate={{ y: 0 }} transition={{ duration: .7, delay: .3 }}>KONCHADA<span className="coral">.</span></motion.span></div>
+  return <motion.div className="intro" initial={{ opacity: 1 }} exit={{ opacity: 0 }} transition={reduce ? { duration: .15 } : { duration: 1.1, ease: [.76, 0, .24, 1] }}>
+    <div className="intro-top"><span>INDEPENDENT THINKER<br/>IN PROGRESS</span><button onClick={done}>SKIP INTRO <ArrowUpRight size={13}/></button></div>
+    <motion.div className="intro-name" initial={{ scale: 1, opacity: 1 }} animate={{ scale: 1, opacity: 1, y: reduce ? 0 : [0, -2, 0] }} exit={reduce ? { opacity: 0 } : { scale: 3.2, opacity: 0, filter: "blur(9px)" }} transition={{ y: reduce ? { duration: .01 } : { duration: 4.8, repeat: Infinity, ease: "easeInOut" }, scale: { duration: 1.05, ease: [.16, 1, .3, 1] }, opacity: { duration: .95, ease: "easeOut" }, filter: { duration: .95 } }}>
+      <motion.span initial={reduce ? false : { y: "110%" }} animate={{ y: 0 }} transition={{ duration: reduce ? .01 : .7, delay: reduce ? 0 : .15 }}>RUSHITHA</motion.span>
+      <motion.span initial={reduce ? false : { y: "110%" }} animate={{ y: 0 }} transition={{ duration: reduce ? .01 : .7, delay: reduce ? 0 : .3 }}>KONCHADA<span className="coral">.</span></motion.span>
+    </motion.div>
     <div className="intro-foot"><span>BUILDING IDEAS<br/>INTO EXPERIENCES.</span><span>PORTFOLIO · 2026</span></div>
-  </motion.div>}</AnimatePresence>;
+  </motion.div>;
 }
 
 function Nav({ active }: { active: string }) {
@@ -120,7 +122,7 @@ export default function Home() {
   }, [selected, intro]);
 
   return <>
-    {intro && <Intro done={finishIntro}/>}
+    <AnimatePresence>{intro && <Intro done={finishIntro}/>}</AnimatePresence>
     <Nav active={active}/>
     <main id="top">
       <section className="hero" aria-label="Introduction">
